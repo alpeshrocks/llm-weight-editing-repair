@@ -1,0 +1,22 @@
+Target: the fine-tuned 3.4M GPT from ../pytorch-gpt-tool-calling
+Parameters: 3,443,136
+Held-out accuracy, undamaged: 399 of 400
+
+== Damage: scale on blocks.2.attn.proj (x10) ==
+Held-out accuracy, damaged: 0 of 400
+
+== Heuristic editor: tool calls ==
+try_edit     {'op': 'swap', 'matrix': 'blocks.2.attn.proj', 'other': 'blocks.0.attn.proj', 'factor': None, 'sigma': None, 'rank': None, 'code': None}  ->  {'edit': 'swap(blocks.2.attn.proj, other=blocks.0.attn.proj)', 'practice_accuracy_before': 0.0, 'practice_accuracy_after': 0.0, 'mean_logprob_before': -2.211, 'mean_logprob_after': -8.285}
+try_edit     {'op': 'match_norm', 'matrix': 'blocks.2.attn.proj', 'other': None, 'factor': None, 'sigma': None, 'rank': None, 'code': None}  ->  {'edit': 'match_norm(blocks.2.attn.proj)', 'practice_accuracy_before': 0.0, 'practice_accuracy_after': 1.0, 'mean_logprob_before': -2.211, 'mean_logprob_after': -0.0009}
+try_edit     {'op': 'match_norm', 'matrix': 'blocks.0.attn.proj', 'other': None, 'factor': None, 'sigma': None, 'rank': None, 'code': None}  ->  {'edit': 'match_norm(blocks.0.attn.proj)', 'practice_accuracy_before': 0.0, 'practice_accuracy_after': 0.0, 'mean_logprob_before': -2.211, 'mean_logprob_after': -2.8019}
+try_edit     {'op': 'match_norm', 'matrix': 'blocks.5.mlp.proj', 'other': None, 'factor': None, 'sigma': None, 'rank': None, 'code': None}  ->  {'edit': 'match_norm(blocks.5.mlp.proj)', 'practice_accuracy_before': 0.0, 'practice_accuracy_after': 0.0, 'mean_logprob_before': -2.211, 'mean_logprob_after': -2.3263}
+try_edit     {'op': 'match_norm', 'matrix': 'blocks.1.attn.qkv', 'other': None, 'factor': None, 'sigma': None, 'rank': None, 'code': None}  ->  {'edit': 'match_norm(blocks.1.attn.qkv)', 'practice_accuracy_before': 0.0, 'practice_accuracy_after': 0.0, 'mean_logprob_before': -2.211, 'mean_logprob_after': -2.0048}
+commit_edit  {'op': 'match_norm', 'matrix': 'blocks.2.attn.proj', 'other': None, 'factor': None, 'sigma': None, 'rank': None, 'code': None}  ->  {'edit': 'match_norm(blocks.2.attn.proj)', 'practice_accuracy_before': 0.0, 'practice_accuracy_after': 1.0}
+try_edit     {'op': 'match_norm', 'matrix': 'blocks.0.attn.proj', 'other': None, 'factor': None, 'sigma': None, 'rank': None, 'code': None}  ->  {'edit': 'match_norm(blocks.0.attn.proj)', 'practice_accuracy_before': 1.0, 'practice_accuracy_after': 0.8594, 'mean_logprob_before': -0.0009, 'mean_logprob_after': -0.0267}
+finish         ->  {'finished': True}
+Held-out accuracy, after editing: 399 of 400
+
+== Model-written code runs in a sandbox ==
+'W_new = np.clip(W, -3 * W.std(), 3 * W.std())'         -> ok, practice accuracy 1.0
+'import socket'                                         -> repr(name) + " is not allowed in the sandbox") | ImportError: import of 'socket' is not allowed in the sandbox
+"np.save('/tmp/outside.npy', W)"                        -> d by the sandbox: write to " + str(path)) | PermissionError: blocked by the sandbox: write to /tmp/outside.npy

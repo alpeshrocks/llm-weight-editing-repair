@@ -1,0 +1,13 @@
+{
+  "practice": {
+    "size": 64,
+    "seed": 7101,
+    "sha256": "e71d942535690ee1e9a987fbf27cf815f90dfb0de1f3ffa7935031011271cdac"
+  },
+  "heldout": {
+    "size": 400,
+    "seed": 7202,
+    "sha256": "f8e6b7b6bbc87fdc9111b4210f33d8ed15234100244d4104a5831014a78ae5ad"
+  },
+  "excluded": "every request string in the sibling's training split (8000, seed 0)"
+}

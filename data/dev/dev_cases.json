@@ -1,0 +1,3 @@
+[
+  {"case_id": "dev-scale", "kind": "scale", "matrix": "blocks.1.mlp.fc", "other": null, "severity": 10.0, "seed": 0}
+]

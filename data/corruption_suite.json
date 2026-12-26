@@ -1,0 +1,82 @@
+[
+  {
+    "case_id": "scale-0",
+    "kind": "scale",
+    "matrix": "blocks.2.attn.proj",
+    "other": null,
+    "severity": 10.0,
+    "seed": 357748070
+  },
+  {
+    "case_id": "scale-1",
+    "kind": "scale",
+    "matrix": "blocks.3.attn.proj",
+    "other": null,
+    "severity": 10.0,
+    "seed": 902968278
+  },
+  {
+    "case_id": "noise-0",
+    "kind": "noise",
+    "matrix": "blocks.0.attn.qkv",
+    "other": null,
+    "severity": 1.0,
+    "seed": 1172539858
+  },
+  {
+    "case_id": "noise-1",
+    "kind": "noise",
+    "matrix": "blocks.0.mlp.fc",
+    "other": null,
+    "severity": 1.0,
+    "seed": 461093106
+  },
+  {
+    "case_id": "zero-0",
+    "kind": "zero",
+    "matrix": "blocks.0.attn.qkv",
+    "other": null,
+    "severity": 1.0,
+    "seed": 1788348063
+  },
+  {
+    "case_id": "zero-1",
+    "kind": "zero",
+    "matrix": "blocks.3.attn.proj",
+    "other": null,
+    "severity": 1.0,
+    "seed": 1542631076
+  },
+  {
+    "case_id": "swap-0",
+    "kind": "swap",
+    "matrix": "blocks.4.attn.proj",
+    "other": "blocks.0.attn.proj",
+    "severity": 1.0,
+    "seed": 730675545
+  },
+  {
+    "case_id": "swap-1",
+    "kind": "swap",
+    "matrix": "blocks.4.mlp.fc",
+    "other": "blocks.5.mlp.fc",
+    "severity": 1.0,
+    "seed": 138194982
+  },
+  {
+    "case_id": "sign_flip-0",
+    "kind": "sign_flip",
+    "matrix": "blocks.0.mlp.proj",
+    "other": null,
+    "severity": 1.0,
+    "seed": 370242543
+  },
+  {
+    "case_id": "sign_flip-1",
+    "kind": "sign_flip",
+    "matrix": "blocks.2.attn.proj",
+    "other": null,
+    "severity": 1.0,
+    "seed": 377291824
+  }
+]

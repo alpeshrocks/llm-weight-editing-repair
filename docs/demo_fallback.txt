@@ -1,0 +1,22 @@
+Sibling checkpoint not found: training a small byte-level GPT (a minute or two)
+Parameters: 115,520
+Held-out accuracy, undamaged: 64 of 400
+
+== Damage: scale on blocks.1.mlp.fc (x10) ==
+Held-out accuracy, damaged: 0 of 400
+
+== Heuristic editor: tool calls ==
+try_edit     {'op': 'swap', 'matrix': 'blocks.0.mlp.fc', 'other': 'blocks.1.mlp.fc', 'factor': None, 'sigma': None, 'rank': None, 'code': None}  ->  {'edit': 'swap(blocks.0.mlp.fc, other=blocks.1.mlp.fc)', 'practice_accuracy_before': 0.0, 'practice_accuracy_after': 0.0, 'mean_logprob_before': -0.2689, 'mean_logprob_after': -6.3597}
+try_edit     {'op': 'match_norm', 'matrix': 'blocks.0.mlp.fc', 'other': None, 'factor': None, 'sigma': None, 'rank': None, 'code': None}  ->  {'edit': 'match_norm(blocks.0.mlp.fc)', 'practice_accuracy_before': 0.0, 'practice_accuracy_after': 0.0, 'mean_logprob_before': -0.2689, 'mean_logprob_after': -2.3552}
+try_edit     {'op': 'match_norm', 'matrix': 'blocks.1.mlp.fc', 'other': None, 'factor': None, 'sigma': None, 'rank': None, 'code': None}  ->  {'edit': 'match_norm(blocks.1.mlp.fc)', 'practice_accuracy_before': 0.0, 'practice_accuracy_after': 0.1562, 'mean_logprob_before': -0.2689, 'mean_logprob_after': -0.0904}
+try_edit     {'op': 'swap', 'matrix': 'blocks.0.mlp.proj', 'other': 'blocks.1.mlp.proj', 'factor': None, 'sigma': None, 'rank': None, 'code': None}  ->  {'edit': 'swap(blocks.0.mlp.proj, other=blocks.1.mlp.proj)', 'practice_accuracy_before': 0.0, 'practice_accuracy_after': 0.0, 'mean_logprob_before': -0.2689, 'mean_logprob_after': -7.0709}
+try_edit     {'op': 'match_norm', 'matrix': 'blocks.0.mlp.proj', 'other': None, 'factor': None, 'sigma': None, 'rank': None, 'code': None}  ->  {'edit': 'match_norm(blocks.0.mlp.proj)', 'practice_accuracy_before': 0.0, 'practice_accuracy_after': 0.0, 'mean_logprob_before': -0.2689, 'mean_logprob_after': -0.3599}
+try_edit     {'op': 'match_norm', 'matrix': 'blocks.1.mlp.proj', 'other': None, 'factor': None, 'sigma': None, 'rank': None, 'code': None}  ->  {'edit': 'match_norm(blocks.1.mlp.proj)', 'practice_accuracy_before': 0.0, 'practice_accuracy_after': 0.0156, 'mean_logprob_before': -0.2689, 'mean_logprob_after': -0.2266}
+commit_edit  {'op': 'match_norm', 'matrix': 'blocks.1.mlp.fc', 'other': None, 'factor': None, 'sigma': None, 'rank': None, 'code': None}  ->  {'edit': 'match_norm(blocks.1.mlp.fc)', 'practice_accuracy_before': 0.0, 'practice_accuracy_after': 0.1562}
+finish         ->  {'finished': True}
+Held-out accuracy, after editing: 58 of 400
+
+== Model-written code runs in a sandbox ==
+'W_new = np.clip(W, -3 * W.std(), 3 * W.std())'         -> ok, practice accuracy 0.1562
+'import socket'                                         -> repr(name) + " is not allowed in the sandbox") | ImportError: import of 'socket' is not allowed in the sandbox
+"np.save('/tmp/outside.npy', W)"                        -> d by the sandbox: write to " + str(path)) | PermissionError: blocked by the sandbox: write to /tmp/outside.npy
