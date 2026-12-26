@@ -22,6 +22,7 @@ were active so the report can say so.
 import os
 import resource
 import shutil
+import signal
 import subprocess
 import sys
 import tempfile
@@ -182,6 +183,10 @@ def run_code_edit(
             return SandboxResult(
                 ok=False, error=f"timed out after {timeout_seconds:.0f} s", layers=layers
             )
+        # The CPU limit equals the wall-clock timeout, so a busy loop can hit it first
+        # (SIGXCPU, then SIGKILL at the hard limit). Report that as a timeout too.
+        if completed.returncode in (-signal.SIGXCPU, -signal.SIGKILL):
+            return SandboxResult(ok=False, error=f"timed out (CPU limit of {cpu} s)", layers=layers)
         output = workdir / OUTPUT_FILE
         if completed.returncode != 0 or not output.exists():
             text = (completed.stderr or completed.stdout).replace(
